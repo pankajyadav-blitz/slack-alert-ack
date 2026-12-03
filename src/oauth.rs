@@ -24,13 +24,30 @@ use crate::util::die;
 
 const REDIRECT_URI: &str = "https://localhost/slack/callback";
 
-const USER_SCOPES: [&str; 6] = [
+const USER_SCOPES: [&str; 21] = [
     "groups:history",   // private channels -- the whole point
     "groups:read",
     "channels:history", // public channels
     "channels:read",
     "chat:write",
     "reactions:write",
+    // full read of the user's own Slack, for the Claude `slack` skill
+    "im:history",
+    "im:read",
+    "mpim:history",
+    "mpim:read",
+    "search:read",
+    "files:read",
+    "users:read",
+    "users:read.email",
+    "usergroups:read",
+    "reactions:read",
+    "pins:read",
+    "bookmarks:read",
+    // messaging as the user, only when asked
+    "im:write",
+    "mpim:write",
+    "files:write",
 ];
 
 fn verifier_file() -> PathBuf {
